@@ -10,23 +10,29 @@ function getComputerChoice() {
     }
 }
 
-function getHumanChoice() {
-    const choice = prompt('Enter rock, paper, or scissors:').toLowerCase();
-    if (choice !== 'rock' && choice !== 'paper' && choice !== 'scissors') {
-        alert('Invalid choice. Please enter rock, paper, or scissors.');
-        return getHumanChoice();
-    }
-    return choice;
-}
+// function getHumanChoice() {
+//     const choice = prompt('Enter rock, paper, or scissors:').toLowerCase();
+//     if (choice !== 'rock' && choice !== 'paper' && choice !== 'scissors') {
+//         alert('Invalid choice. Please enter rock, paper, or scissors.');
+//         return getHumanChoice();
+//     }
+//     return choice;
+// }
+
+let humanScore = 0;
+let computerScore = 0;
+let rounds = 0;
 
 function playRound(computerchoice, humanchoice) {
-    console.log('computer choose: ' + computerchoice);
-    console.log('human choose: ' + humanchoice);
+    document.getElementById('computer-choice').textContent = computerchoice;
+    document.getElementById('human-choice').textContent = humanchoice;
     let result = '';
 
     if (computerchoice === humanchoice) {
         console.log('It\'s a tie!');
         result = "tie";
+        rounds++;
+        document.getElementById('round').textContent = rounds;
         return result;
     } else if (
         (computerchoice === 'rock' && humanchoice === 'scissors') ||
@@ -45,6 +51,10 @@ function playRound(computerchoice, humanchoice) {
                 break;
         }
         result = "lose";
+        computerScore++;
+        document.getElementById('computer').textContent = computerScore;
+        rounds++;
+        document.getElementById('round').textContent = rounds;
         return result;
 
     } else {
@@ -60,34 +70,60 @@ function playRound(computerchoice, humanchoice) {
                 break;
         }
         result = "win";
+        humanScore++;
+        document.getElementById('human').textContent = humanScore;
+        rounds++;
+        document.getElementById('round').textContent = rounds;
         return result;
     }
 }
 
 
 
-function playGame() {
-    let humanScore = 0;
-    let computerScore = 0;
-    let rounds = 0;
+// function playGame() {
+//     let humanScore = 0;
+//     let computerScore = 0;
+//     let rounds = 0;
 
-    while (rounds < 5) {
-        console.log(`Round ${rounds + 1}`);
-        rounds++;
+//     while (rounds < 5) {
+//         console.log(`Round ${rounds + 1}`);
+//         rounds++;
 
+//         const computerchoice = getComputerChoice();
+//         const humanchoice = getHumanChoice();
+
+//         const roundResult = playRound(computerchoice, humanchoice);
+
+//         if (roundResult === "win") {
+//             humanScore++;
+//         } else if (roundResult === "lose") {
+//             computerScore++;
+//         }
+
+//         console.log(`Score: You ${humanScore} - Computer ${computerScore}`);
+//     }
+// }
+
+// playGame();
+
+const handButtons = document.querySelectorAll('.hand');
+handButtons.forEach(function (button) {
+    button.addEventListener('click', function (event) {
+        const humanchoice = event.target.id;
         const computerchoice = getComputerChoice();
-        const humanchoice = getHumanChoice();
-
-        const roundResult = playRound(computerchoice, humanchoice);
-
-        if (roundResult === "win") {
-            humanScore++;
-        } else if (roundResult === "lose") {
-            computerScore++;
+        if (humanScore === 5 || computerScore === 5) {
+            playRound(computerchoice, humanchoice);
+            alert(`Game over! Final score: You ${humanScore} - Computer ${computerScore}`);
+            humanScore = 0;
+            computerScore = 0;
+            rounds = 0;
+            document.getElementById('human').textContent = humanScore;
+            document.getElementById('computer').textContent = computerScore;
+            document.getElementById('round').textContent = rounds;
+            document.getElementById('computer-choice').textContent = '';
+            document.getElementById('human-choice').textContent = '';
+        } else {
+            playRound(computerchoice, humanchoice);
         }
-
-        console.log(`Score: You ${humanScore} - Computer ${computerScore}`);
-    }
-}
-
-playGame();
+    });
+});

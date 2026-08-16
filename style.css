@@ -1,0 +1,37 @@
+.container {
+    display: flex;
+    justify-content: center;
+}
+.title {
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+}
+.hand {
+    font-size: 1.5rem;
+    padding: 10px 20px;
+    margin: 10px;
+    width: 200px;
+    cursor: pointer;
+}
+.result {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: Arial, Helvetica, sans-serif;
+}
+.scoreboard {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+.choice {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+.stand {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}

@@ -3,9 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
     <title>Document</title>
 </head>
 <body>
+    <div class="title"><h1>Play a round of Rock Paper Scissors!</h1>
+    <h2>Choose your hand:</h2></div>
+    <div class="container">
+        <div><button class="hand" id="rock">Rock</button></div>
+        <div><button class="hand" id="paper">Paper</button></div>
+        <div><button class="hand" id="scissors">Scissors</button></div>
+    </div>
+    <div class="choice">
+        <div class="stand"><h2>Computer's Choice:&nbsp;</h2><span id="computer-choice"></span></div>
+        <div class="stand"><h2>Human's Choice:&nbsp;</h2><span id="human-choice"></span></div>
+    </div>
+    <div class="result">
+        <h2>Result:</h2>
+        <div class="scoreboard"><h3>Human Score:</h3><span id="human">0</span></div>
+        <div class="scoreboard"><h3>Computer Score:</h3><span id="computer">0</span></div>
+        <div class="scoreboard"><h3>ROUND:</h3><span id="round">0</span></div>
+    </div>
     <script src="script.js"></script>
 </body>
 </html>
